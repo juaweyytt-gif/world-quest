@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root, [data-theme='dark'] {
+  --bg: 7 11 22; --panel: 14 21 38; --panel2: 21 31 54; --line: 38 52 84; --ink: 232 239 252; --mute: 140 156 189;
+  --cyan: 56 214 245; --teal: 45 212 191; --violet: 139 92 246; --good: 52 211 153; --warn: 251 191 36; --bad: 248 113 113;
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --bg: 240 244 251; --panel: 255 255 255; --panel2: 233 239 249; --line: 210 220 236; --ink: 15 23 42; --mute: 92 106 135;
+  --cyan: 8 145 178; --teal: 13 148 136; --violet: 124 58 237; --good: 5 150 105; --warn: 202 138 4; --bad: 220 38 38;
+  color-scheme: light;
+}
+html, body, #root { height: 100%; }
+body { @apply bg-bg text-ink font-sans antialiased; -webkit-tap-highlight-color: transparent; }
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(1200px 600px at 80% -10%, rgb(var(--violet) / .12), transparent 60%), radial-gradient(900px 500px at -10% 110%, rgb(var(--cyan) / .08), transparent 60%); }
+#root { position: relative; z-index: 1; }
+::selection { background: rgb(var(--cyan) / .3); }
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-line/60 bg-panel/80 shadow-card backdrop-blur-xl; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[.97] disabled:pointer-events-none disabled:opacity-40; }
+  .btn-primary { @apply btn text-[#03121a] bg-gradient-to-r from-cyan to-teal hover:brightness-110 hover:shadow-glow; }
+  .btn-violet { @apply btn text-white bg-gradient-to-r from-violet to-[#6366f1] hover:brightness-110; }
+  .btn-ghost { @apply btn border border-line bg-panel2/60 text-ink hover:border-cyan/50 hover:bg-panel2; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-panel2/70 px-2.5 py-1 text-xs font-medium text-mute; }
+  .input { @apply w-full rounded-xl border border-line bg-panel2/70 px-4 py-2.5 text-sm text-ink outline-none transition placeholder:text-mute/70 focus:border-cyan/70 focus:ring-2 focus:ring-cyan/20; }
+  .h1 { @apply font-display text-2xl font-bold tracking-tight md:text-3xl; }
+  .label { @apply text-[11px] font-semibold uppercase tracking-[.12em] text-mute; }
+  .opt { @apply relative flex w-full items-center gap-3 rounded-xl border border-line bg-panel2/50 px-4 py-3.5 text-left font-medium transition-all hover:-translate-y-0.5 hover:border-cyan/60 hover:bg-panel2; }
+}
+.flag-img { box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 6px 18px -6px rgb(0 0 0 / .5); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+.reduce-motion *, .reduce-motion *::before { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* iPhone: вырез и полоска «домой», когда сайт открыт с экрана «Домой» */
+#root { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
